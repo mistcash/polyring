@@ -94,8 +94,7 @@ Two gnark advisories landed after `ppprt`'s last merge:
   (medium): G2 on-twist check in the Miller loop was discarded.
 
 The carry range checks grow **both** columns. gnark's own Table 7 pairing costs
-1.61–1.78× more on patched gnark (gnark column below, the same on v0.16.4 and
-v0.16.5; ppprt on upstream v0.16.4 matches it to the digit).
+1.61–1.78× more on gnark (gnark column below; ppprt on upstream gnark matches it to the digit).
 
 ### Table 7 on patched gnark
 

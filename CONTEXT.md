@@ -56,5 +56,4 @@ The frozen gnark fork the paper's numbers were measured on ([mistcash/ppprt](htt
 _Avoid_: "the old repo", "the paper code" without saying which
 
 **tiny-gnark**:
-Retired. The gnark fork this repo was pinned to until its multi-pair pairing check was merged upstream ([Consensys/gnark#1808](https://github.com/Consensys/gnark/pull/1808)) and released in v0.16.5. polyring now depends on upstream gnark with no `replace`.
 _Avoid_: "the fork"
