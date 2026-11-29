@@ -572,6 +572,11 @@ h3 + p {
   break-before: avoid;
 }
 
+/* keep a section's heading block on the page with the content beside it */
+.chapter-body .spread > div:first-child {
+  break-after: avoid;
+}
+
 /* ---------- colophon ---------- */
 .colophon {
   break-before: page;
