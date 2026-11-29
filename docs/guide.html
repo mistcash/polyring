@@ -128,20 +128,11 @@
         <ol class="steps">
           <li class="step" id="install">
             <h2>Install</h2>
-            <p>polyring needs a gnark fix that isn't upstream yet. Go ignores <code>replace</code> directives in
-              dependencies, so copy polyring's into your <code>go.mod</code>.</p>
+            <p>polyring builds on upstream gnark (v0.16.5 or later), so no <code>replace</code> directive is needed.</p>
             <div class="code">
               <div class="code-head"><span>shell</span><button class="copy" type="button">Copy</button></div>
               <pre><code class="lang-sh">go get github.com/mistcash/polyring</code></pre>
             </div>
-            <div class="code">
-              <div class="code-head"><span>go.mod</span><button class="copy" type="button">Copy</button></div>
-              <pre><code class="lang-go">// Copy the current line from polyring's go.mod; it moves with polyring.
-replace github.com/consensys/gnark v0.16.4 => github.com/mistcash/tiny-gnark v0.0.0-20261018205550-0a3abd2ee477</code></pre>
-            </div>
-            <p>Then run <code>go mod tidy</code>. Check <a
-                href="https://github.com/mistcash/polyring/blob/main/go.mod">polyring's go.mod</a> for the current line.
-            </p>
           </li>
 
           <li class="step" id="inner">
@@ -339,9 +330,8 @@ go test ./examples/recursion/ -run TestOuterOnChain -v      # prove, deploy, ver
 (github.com/mistcash/polyring), a gnark library. Read
 https://polyring.mist.cash/llms.txt first, then follow these rules.
 
-1. go.mod: require github.com/mistcash/polyring and copy polyring's gnark
-   replace directive verbatim from its go.mod. Go ignores replace directives
-   in dependencies, and polyring's circuits need that gnark fork.
+1. go.mod: go get github.com/mistcash/polyring. It builds on upstream gnark
+   v0.16.5 or later; add no replace directive for gnark.
 2. The inner circuit (BN254 or BLS12-381, Groth16) must draw no BSB22
    commitments: no api.Commit, directly or through a gadget.
    recursion.NewVerifyingKey(innerVK) returns an error if it does.
